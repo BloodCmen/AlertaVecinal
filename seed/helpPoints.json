@@ -1,0 +1,134 @@
+[
+ {
+  "id": "help-demo-trujillo-1",
+  "name": "Centro de salud DEMO Trujillo",
+  "type": "Centro de salud",
+  "address": "Ubicación ficticia, Trujillo",
+  "district": "Trujillo",
+  "latitude": -8.1156,
+  "longitude": -79.0258,
+  "verification": "demo",
+  "source": "Dato ficticio de demostración"
+ },
+ {
+  "id": "help-demo-trujillo-2",
+  "name": "Posta DEMO Trujillo",
+  "type": "Centro de salud",
+  "address": "Ubicación ficticia, Trujillo",
+  "district": "Trujillo",
+  "latitude": -8.1116,
+  "longitude": -79.0288,
+  "verification": "demo",
+  "source": "Dato ficticio de demostración"
+ },
+ {
+  "id": "help-demo-trujillo-3",
+  "name": "Punto de acopio DEMO Trujillo",
+  "type": "Punto de ayuda",
+  "address": "Ubicación ficticia, Trujillo",
+  "district": "Trujillo",
+  "latitude": -8.1076,
+  "longitude": -79.0318,
+  "verification": "demo",
+  "source": "Dato ficticio de demostración"
+ },
+ {
+  "id": "help-demo-el-porvenir-1",
+  "name": "Centro de salud DEMO El Porvenir",
+  "type": "Centro de salud",
+  "address": "Ubicación ficticia, El Porvenir",
+  "district": "El Porvenir",
+  "latitude": -8.0873,
+  "longitude": -78.997,
+  "verification": "demo",
+  "source": "Dato ficticio de demostración"
+ },
+ {
+  "id": "help-demo-el-porvenir-2",
+  "name": "Posta DEMO El Porvenir",
+  "type": "Centro de salud",
+  "address": "Ubicación ficticia, El Porvenir",
+  "district": "El Porvenir",
+  "latitude": -8.0833,
+  "longitude": -79.0,
+  "verification": "demo",
+  "source": "Dato ficticio de demostración"
+ },
+ {
+  "id": "help-demo-el-porvenir-3",
+  "name": "Punto de acopio DEMO El Porvenir",
+  "type": "Punto de ayuda",
+  "address": "Ubicación ficticia, El Porvenir",
+  "district": "El Porvenir",
+  "latitude": -8.0793,
+  "longitude": -79.003,
+  "verification": "demo",
+  "source": "Dato ficticio de demostración"
+ },
+ {
+  "id": "help-demo-la-esperanza-1",
+  "name": "Centro de salud DEMO La Esperanza",
+  "type": "Centro de salud",
+  "address": "Ubicación ficticia, La Esperanza",
+  "district": "La Esperanza",
+  "latitude": -8.0873,
+  "longitude": -79.047,
+  "verification": "demo",
+  "source": "Dato ficticio de demostración"
+ },
+ {
+  "id": "help-demo-la-esperanza-2",
+  "name": "Posta DEMO La Esperanza",
+  "type": "Centro de salud",
+  "address": "Ubicación ficticia, La Esperanza",
+  "district": "La Esperanza",
+  "latitude": -8.0833,
+  "longitude": -79.05,
+  "verification": "demo",
+  "source": "Dato ficticio de demostración"
+ },
+ {
+  "id": "help-demo-la-esperanza-3",
+  "name": "Punto de acopio DEMO La Esperanza",
+  "type": "Punto de ayuda",
+  "address": "Ubicación ficticia, La Esperanza",
+  "district": "La Esperanza",
+  "latitude": -8.0793,
+  "longitude": -79.053,
+  "verification": "demo",
+  "source": "Dato ficticio de demostración"
+ },
+ {
+  "id": "help-demo-victor-larco-1",
+  "name": "Centro de salud DEMO Víctor Larco",
+  "type": "Centro de salud",
+  "address": "Ubicación ficticia, Víctor Larco",
+  "district": "Víctor Larco Herrera",
+  "latitude": -8.1373,
+  "longitude": -79.047,
+  "verification": "demo",
+  "source": "Dato ficticio de demostración"
+ },
+ {
+  "id": "help-demo-victor-larco-2",
+  "name": "Posta DEMO Víctor Larco",
+  "type": "Centro de salud",
+  "address": "Ubicación ficticia, Víctor Larco",
+  "district": "Víctor Larco Herrera",
+  "latitude": -8.1333,
+  "longitude": -79.05,
+  "verification": "demo",
+  "source": "Dato ficticio de demostración"
+ },
+ {
+  "id": "help-demo-victor-larco-3",
+  "name": "Punto de acopio DEMO Víctor Larco",
+  "type": "Punto de ayuda",
+  "address": "Ubicación ficticia, Víctor Larco",
+  "district": "Víctor Larco Herrera",
+  "latitude": -8.1293,
+  "longitude": -79.053,
+  "verification": "demo",
+  "source": "Dato ficticio de demostración"
+ }
+]

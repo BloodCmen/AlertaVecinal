@@ -1,0 +1,145 @@
+rules_version = '2';
+// =====================================================================
+// AlertaVecinal · Reglas de Firestore
+// - Denegación por defecto.
+// - El público solo lee lo público (los reportes, solo si están publicados).
+// - Cualquier persona puede CREAR un reporte con campos y valores permitidos,
+//   que siempre nace "pendiente". Solo administración modera, edita o borra.
+// - Administración = documento admins/{uid} (creado desde la consola) o custom claim admin=true.
+//   La colección admins no se puede escribir desde la app.
+// Mantén estas listas sincronizadas con los modelos en src/features/*/model.js.
+// =====================================================================
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isAdmin() {
+      return request.auth != null && (
+        request.auth.token.admin == true ||
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+    function str(v, min, max) { return v is string && v.size() >= min && v.size() <= max; }
+    function optStr(d, k, max) { return !(k in d) || (d[k] is string && d[k].size() <= max); }
+    function optUrl(d, k) { return !(k in d) || d[k] == '' || (d[k] is string && d[k].size() <= 500 && d[k].matches('^https://.+')); }
+    function hasUrl(d, k) { return (k in d) && d[k] is string && d[k].matches('^https://.+'); }
+    function optNum(d, k, min, max) { return !(k in d) || (d[k] is number && d[k] >= min && d[k] <= max); }
+    function optTs(d, k) { return !(k in d) || d[k] is timestamp; }
+    function verification(v) { return v in ['demo', 'sin verificar', 'verificado']; }
+    function stamps(d) { return optTs(d, 'createdAt') && optTs(d, 'updatedAt'); }
+
+    // ---------------- Reportes ciudadanos ----------------
+    function validNewReport(d) {
+      let fields = ['category', 'description', 'district', 'latitude', 'longitude', 'imageUrl', 'createdAt', 'status'];
+      return d.keys().hasOnly(fields) && d.keys().hasAll(fields)
+        && d.category in ['Inundación', 'Huaico o deslizamiento', 'Calle o carretera bloqueada',
+                          'Daño en vivienda o infraestructura', 'Necesidad de atención médica o medicamentos', 'Otro incidente']
+        && str(d.description, 10, 300)
+        && str(d.district, 1, 60)
+        && d.latitude is number && d.latitude >= -90 && d.latitude <= 90
+        && d.longitude is number && d.longitude >= -180 && d.longitude <= 180
+        && (d.imageUrl == '' || (d.imageUrl is string && d.imageUrl.size() <= 500
+            && d.imageUrl.matches('^https://res[.]cloudinary[.]com/.+')))
+        && d.createdAt == request.time
+        && d.status == 'pendiente';
+    }
+    match /reports/{id} {
+      allow read: if resource.data.status == 'publicado' || isAdmin();
+      allow create: if validNewReport(request.resource.data);
+      // Moderación: solo cambia estado, nota y fecha de revisión.
+      allow update: if isAdmin()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'reviewNote', 'reviewedAt'])
+        && request.resource.data.status in ['pendiente', 'publicado', 'rechazado']
+        && optStr(request.resource.data, 'reviewNote', 300)
+        && request.resource.data.reviewedAt is timestamp;
+      allow delete: if isAdmin();
+    }
+
+    // ---------------- Alertas ----------------
+    function validAlert(d) {
+      return d.keys().hasOnly(['title', 'description', 'level', 'district', 'recommendation', 'active',
+                               'sourceType', 'sourceName', 'sourceUrl', 'issuedAt', 'expiresAt',
+                               'createdAt', 'updatedAt', 'source'])
+        && str(d.title, 1, 120) && optStr(d, 'description', 500)
+        && d.level in ['alto', 'moderado', 'bajo']
+        && str(d.district, 1, 60) && str(d.recommendation, 1, 500)
+        && d.active is bool
+        && d.sourceType in ['oficial', 'manual', 'demo']
+        && optStr(d, 'sourceName', 150) && optUrl(d, 'sourceUrl')
+        && optTs(d, 'issuedAt') && optTs(d, 'expiresAt') && stamps(d)
+        && optStr(d, 'source', 20)
+        // Una alerta "oficial" exige fuente, enlace y fecha de emisión.
+        && (d.sourceType != 'oficial' || (str(d.sourceName, 1, 150) && hasUrl(d, 'sourceUrl') && ('issuedAt' in d)));
+    }
+    match /alerts/{id} {
+      allow read: if true;
+      allow create, update: if isAdmin() && validAlert(request.resource.data);
+      allow delete: if isAdmin();
+    }
+
+    // ---------------- Puntos de salud y ayuda ----------------
+    function validHelpPoint(d) {
+      return d.keys().hasOnly(['name', 'type', 'address', 'district', 'latitude', 'longitude', 'phone', 'schedule',
+                               'verification', 'source', 'sourceUrl', 'createdAt', 'updatedAt', 'verified'])
+        && str(d.name, 1, 120) && d.type in ['Centro de salud', 'Punto de ayuda']
+        && str(d.address, 1, 200) && str(d.district, 1, 60)
+        && optNum(d, 'latitude', -90, 90) && optNum(d, 'longitude', -180, 180)
+        && optStr(d, 'phone', 40) && optStr(d, 'schedule', 120)
+        && verification(d.verification) && str(d.source, 1, 200) && optUrl(d, 'sourceUrl')
+        && (d.verification != 'verificado' || hasUrl(d, 'sourceUrl'))
+        && (!('verified' in d) || d.verified is bool)
+        && stamps(d);
+    }
+    match /helpPoints/{id} {
+      allow read: if true;
+      allow create, update: if isAdmin() && validHelpPoint(request.resource.data);
+      allow delete: if isAdmin();
+    }
+
+    // ---------------- Zonas vulnerables ----------------
+    function validZone(d) {
+      return d.keys().hasOnly(['name', 'description', 'district', 'latitude', 'longitude', 'radiusMeters', 'recordedAt',
+                               'verification', 'source', 'sourceUrl', 'createdAt', 'updatedAt'])
+        && str(d.name, 1, 120) && str(d.description, 1, 500) && str(d.district, 1, 60)
+        && d.latitude is number && d.latitude >= -90 && d.latitude <= 90
+        && d.longitude is number && d.longitude >= -180 && d.longitude <= 180
+        && optNum(d, 'radiusMeters', 10, 5000) && optTs(d, 'recordedAt')
+        && verification(d.verification) && str(d.source, 1, 200) && optUrl(d, 'sourceUrl')
+        && (d.verification != 'verificado' || hasUrl(d, 'sourceUrl'))
+        && stamps(d);
+    }
+    match /riskZones/{id} {
+      allow read: if true;
+      allow create, update: if isAdmin() && validZone(request.resource.data);
+      allow delete: if isAdmin();
+    }
+
+    // ---------------- Distritos ----------------
+    function validDistrict(d) {
+      return d.keys().hasOnly(['name', 'centerLat', 'centerLng', 'zoom', 'verification', 'source', 'sourceUrl', 'createdAt', 'updatedAt'])
+        && str(d.name, 1, 60)
+        && d.centerLat is number && d.centerLat >= -90 && d.centerLat <= 90
+        && d.centerLng is number && d.centerLng >= -180 && d.centerLng <= 180
+        && d.zoom is number && d.zoom >= 5 && d.zoom <= 18
+        && verification(d.verification) && str(d.source, 1, 200) && optUrl(d, 'sourceUrl')
+        && (d.verification != 'verificado' || hasUrl(d, 'sourceUrl'))
+        && stamps(d);
+    }
+    match /districts/{id} {
+      allow read: if true;
+      allow create, update: if isAdmin() && validDistrict(request.resource.data);
+      allow delete: if isAdmin();
+    }
+
+    // ---------------- Administradores ----------------
+    // Se crean solo desde la consola de Firebase. Cada usuario puede comprobar únicamente su propio documento.
+    match /admins/{uid} {
+      allow read: if request.auth != null && request.auth.uid == uid;
+      allow write: if false;
+    }
+
+    // Cualquier otra ruta: denegada.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

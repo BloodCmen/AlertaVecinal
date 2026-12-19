@@ -1,0 +1,147 @@
+[
+ {
+  "id": "alert-demo-trujillo-alto",
+  "title": "Riesgo de huaico (DEMO)",
+  "description": "Dato de demostración, no es una alerta real.",
+  "level": "alto",
+  "district": "Trujillo",
+  "recommendation": "Aléjate de quebradas y ríos, ve a una zona alta y sigue las indicaciones de las autoridades.",
+  "active": false,
+  "sourceType": "demo",
+  "sourceName": "Ejemplo ficticio de AlertaVecinal"
+ },
+ {
+  "id": "alert-demo-trujillo-moderado",
+  "title": "Lluvias intensas (DEMO)",
+  "description": "Dato de demostración, no es una alerta real.",
+  "level": "moderado",
+  "district": "Trujillo",
+  "recommendation": "Evita cruzar calles inundadas y ten lista tu mochila de emergencia.",
+  "active": true,
+  "sourceType": "demo",
+  "sourceName": "Ejemplo ficticio de AlertaVecinal"
+ },
+ {
+  "id": "alert-demo-trujillo-bajo",
+  "title": "Lluvia ligera (DEMO)",
+  "description": "Dato de demostración, no es una alerta real.",
+  "level": "bajo",
+  "district": "Trujillo",
+  "recommendation": "Mantente informado y revisa tu checklist de preparación.",
+  "active": true,
+  "sourceType": "demo",
+  "sourceName": "Ejemplo ficticio de AlertaVecinal"
+ },
+ {
+  "id": "alert-demo-el-porvenir-alto",
+  "title": "Riesgo de huaico (DEMO)",
+  "description": "Dato de demostración, no es una alerta real.",
+  "level": "alto",
+  "district": "El Porvenir",
+  "recommendation": "Aléjate de quebradas y ríos, ve a una zona alta y sigue las indicaciones de las autoridades.",
+  "active": true,
+  "sourceType": "demo",
+  "sourceName": "Ejemplo ficticio de AlertaVecinal"
+ },
+ {
+  "id": "alert-demo-el-porvenir-moderado",
+  "title": "Lluvias intensas (DEMO)",
+  "description": "Dato de demostración, no es una alerta real.",
+  "level": "moderado",
+  "district": "El Porvenir",
+  "recommendation": "Evita cruzar calles inundadas y ten lista tu mochila de emergencia.",
+  "active": true,
+  "sourceType": "demo",
+  "sourceName": "Ejemplo ficticio de AlertaVecinal"
+ },
+ {
+  "id": "alert-demo-el-porvenir-bajo",
+  "title": "Lluvia ligera (DEMO)",
+  "description": "Dato de demostración, no es una alerta real.",
+  "level": "bajo",
+  "district": "El Porvenir",
+  "recommendation": "Mantente informado y revisa tu checklist de preparación.",
+  "active": true,
+  "sourceType": "demo",
+  "sourceName": "Ejemplo ficticio de AlertaVecinal"
+ },
+ {
+  "id": "alert-demo-la-esperanza-alto",
+  "title": "Riesgo de huaico (DEMO)",
+  "description": "Dato de demostración, no es una alerta real.",
+  "level": "alto",
+  "district": "La Esperanza",
+  "recommendation": "Aléjate de quebradas y ríos, ve a una zona alta y sigue las indicaciones de las autoridades.",
+  "active": false,
+  "sourceType": "demo",
+  "sourceName": "Ejemplo ficticio de AlertaVecinal"
+ },
+ {
+  "id": "alert-demo-la-esperanza-moderado",
+  "title": "Lluvias intensas (DEMO)",
+  "description": "Dato de demostración, no es una alerta real.",
+  "level": "moderado",
+  "district": "La Esperanza",
+  "recommendation": "Evita cruzar calles inundadas y ten lista tu mochila de emergencia.",
+  "active": true,
+  "sourceType": "demo",
+  "sourceName": "Ejemplo ficticio de AlertaVecinal"
+ },
+ {
+  "id": "alert-demo-la-esperanza-bajo",
+  "title": "Lluvia ligera (DEMO)",
+  "description": "Dato de demostración, no es una alerta real.",
+  "level": "bajo",
+  "district": "La Esperanza",
+  "recommendation": "Mantente informado y revisa tu checklist de preparación.",
+  "active": true,
+  "sourceType": "demo",
+  "sourceName": "Ejemplo ficticio de AlertaVecinal"
+ },
+ {
+  "id": "alert-demo-victor-larco-alto",
+  "title": "Riesgo de huaico (DEMO)",
+  "description": "Dato de demostración, no es una alerta real.",
+  "level": "alto",
+  "district": "Víctor Larco Herrera",
+  "recommendation": "Aléjate de quebradas y ríos, ve a una zona alta y sigue las indicaciones de las autoridades.",
+  "active": false,
+  "sourceType": "demo",
+  "sourceName": "Ejemplo ficticio de AlertaVecinal"
+ },
+ {
+  "id": "alert-demo-victor-larco-moderado",
+  "title": "Lluvias intensas (DEMO)",
+  "description": "Dato de demostración, no es una alerta real.",
+  "level": "moderado",
+  "district": "Víctor Larco Herrera",
+  "recommendation": "Evita cruzar calles inundadas y ten lista tu mochila de emergencia.",
+  "active": false,
+  "sourceType": "demo",
+  "sourceName": "Ejemplo ficticio de AlertaVecinal"
+ },
+ {
+  "id": "alert-demo-victor-larco-bajo",
+  "title": "Lluvia ligera (DEMO)",
+  "description": "Dato de demostración, no es una alerta real.",
+  "level": "bajo",
+  "district": "Víctor Larco Herrera",
+  "recommendation": "Mantente informado y revisa tu checklist de preparación.",
+  "active": true,
+  "sourceType": "demo",
+  "sourceName": "Ejemplo ficticio de AlertaVecinal"
+ },
+ {
+  "id": "alert-demo-el-porvenir-vencida",
+  "title": "Aviso de lluvias ya vencido (DEMO)",
+  "description": "Dato de demostración con fechas pasadas: sirve para comprobar que una alerta vencida no se muestra como vigente.",
+  "level": "alto",
+  "district": "El Porvenir",
+  "recommendation": "Ejemplo: revisa siempre la fecha de vigencia de cada aviso.",
+  "active": true,
+  "sourceType": "demo",
+  "sourceName": "Ejemplo ficticio de AlertaVecinal",
+  "issuedAt": "2026-01-10T08:00:00.000Z",
+  "expiresAt": "2026-01-12T08:00:00.000Z"
+ }
+]

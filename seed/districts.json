@@ -1,0 +1,38 @@
+[
+ {
+  "id": "trujillo",
+  "name": "Trujillo",
+  "centerLat": -8.1116,
+  "centerLng": -79.0288,
+  "zoom": 14,
+  "verification": "demo",
+  "source": "Encuadre aproximado de demostración"
+ },
+ {
+  "id": "el-porvenir",
+  "name": "El Porvenir",
+  "centerLat": -8.078,
+  "centerLng": -79.005,
+  "zoom": 14,
+  "verification": "demo",
+  "source": "Encuadre aproximado de demostración"
+ },
+ {
+  "id": "la-esperanza",
+  "name": "La Esperanza",
+  "centerLat": -8.077,
+  "centerLng": -79.045,
+  "zoom": 14,
+  "verification": "demo",
+  "source": "Encuadre aproximado de demostración"
+ },
+ {
+  "id": "victor-larco",
+  "name": "Víctor Larco Herrera",
+  "centerLat": -8.135,
+  "centerLng": -79.05,
+  "zoom": 14,
+  "verification": "demo",
+  "source": "Encuadre aproximado de demostración"
+ }
+]

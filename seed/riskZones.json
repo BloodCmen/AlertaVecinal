@@ -1,0 +1,42 @@
+[
+ {
+  "id": "zone-demo-el-porvenir",
+  "name": "Zona vulnerable DEMO El Porvenir",
+  "description": "Punto ficticio de demostración (antes estaba fijo en el código). No representa un área de peligro real.",
+  "district": "El Porvenir",
+  "latitude": -8.075,
+  "longitude": -78.995,
+  "verification": "demo",
+  "source": "Dato ficticio de demostración"
+ },
+ {
+  "id": "zone-demo-trujillo",
+  "name": "Zona vulnerable DEMO Trujillo",
+  "description": "Punto ficticio de demostración. No representa un área de peligro real.",
+  "district": "Trujillo",
+  "latitude": -8.104,
+  "longitude": -79.036,
+  "verification": "demo",
+  "source": "Dato ficticio de demostración"
+ },
+ {
+  "id": "zone-demo-la-esperanza",
+  "name": "Zona vulnerable DEMO La Esperanza",
+  "description": "Punto ficticio de demostración. No representa un área de peligro real.",
+  "district": "La Esperanza",
+  "latitude": -8.072,
+  "longitude": -79.041,
+  "verification": "demo",
+  "source": "Dato ficticio de demostración"
+ },
+ {
+  "id": "zone-demo-victor-larco",
+  "name": "Zona vulnerable DEMO Víctor Larco Herrera",
+  "description": "Punto ficticio de demostración. No representa un área de peligro real.",
+  "district": "Víctor Larco Herrera",
+  "latitude": -8.131,
+  "longitude": -79.044,
+  "verification": "demo",
+  "source": "Dato ficticio de demostración"
+ }
+]
