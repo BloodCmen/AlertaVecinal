@@ -2,7 +2,7 @@ const CACHE_NAME = 'alertavecinal-shell-v2'
 const SCOPE_URL = self.registration.scope
 const INDEX_URL = new URL('index.html', SCOPE_URL).href
 const MANIFEST_URL = new URL('manifest.webmanifest', SCOPE_URL).href
-const ICON_URL = new URL('icons/alertavecinal.svg', SCOPE_URL).href
+const ICON_URL = new URL('icons/imagen.png', SCOPE_URL).href
 
 async function cacheShell(response) {
   const html = await response.clone().text()
