@@ -1,0 +1,282 @@
+[
+  {
+    "id": "kb-plan-familiar",
+    "question": "¿Cómo preparo un plan familiar para lluvias intensas?",
+    "answer": "Acuerden con la familia cómo recibir avisos, por qué ruta indicada evacuar y dónde reunirse en un lugar seguro. Identifiquen una zona alta o alejada de cauces con Defensa Civil o la municipalidad y practiquen el plan.",
+    "keywords": ["plan familiar", "organizar familia", "punto reunion", "reunirnos", "prepararnos", "simulacro", "evacuar familia"],
+    "sources": ["indeci2026"]
+  },
+  {
+    "id": "kb-rutas-evacuacion",
+    "question": "¿Quién define las rutas de evacuación?",
+    "answer": "Las rutas y zonas seguras deben confirmarse con Defensa Civil y las autoridades locales. No uses un punto del mapa de esta aplicación como ruta oficial: el mapa puede contener referencias aproximadas o históricas.",
+    "keywords": ["quien define ruta", "ruta oficial", "ruta evacuacion", "por donde salir", "camino seguro", "mapa ruta"],
+    "sources": ["indeci2026", "indeci"]
+  },
+  {
+    "id": "kb-zona-segura",
+    "question": "¿Cómo identifico una zona segura?",
+    "answer": "Consulta con Defensa Civil o tu municipalidad las zonas seguras locales. INDECI recomienda ubicarlas lejos de ríos, quebradas y laderas inestables; no basta con que un lugar parezca alto o despejado.",
+    "keywords": ["zona segura", "lugar seguro", "ladera", "quebrada", "rio", "donde protegerme"],
+    "sources": ["indeciLluviaPDF", "indeci2026"]
+  },
+  {
+    "id": "kb-alerta-comunidad",
+    "question": "¿Cómo puede organizarse una alerta vecinal?",
+    "answer": "INDECI recomienda coordinar el sistema de alerta temprana con las autoridades locales. Puede apoyarse en silbatos, campanas, alarmas, sirenas o altoparlantes; acuerden de antemano qué significa la señal y qué acción oficial corresponde.",
+    "keywords": ["alerta vecinal", "silbato", "sirena", "campana", "alarma", "altoparlante", "sistema alerta"],
+    "sources": ["indeciLluviaPDF", "indeci2026"]
+  },
+  {
+    "id": "kb-vigilancia-cauce",
+    "question": "¿Debemos vigilar el caudal de una quebrada?",
+    "answer": "INDECI recomienda organizar vigilancia comunitaria del caudal con las autoridades. Háganlo desde un lugar seguro; no se acerquen al cauce para observar ni intenten medirlo durante una crecida.",
+    "keywords": ["vigilar caudal", "observar quebrada", "crecida", "río crecido", "caudal"],
+    "sources": ["indeciLluviaPDF"]
+  },
+  {
+    "id": "kb-techo-canaletas",
+    "question": "¿Qué revisar en el techo antes de que llueva?",
+    "answer": "INDECI recomienda revisar y reforzar el techo, cubrir huecos y retirar residuos que obstruyan el drenaje. Hazlo solo si puedes trabajar sin exponerte a una caída o a cables eléctricos.",
+    "keywords": ["techo", "filtracion", "goteras", "canaleta", "drenaje", "calamina", "reforzar techo"],
+    "sources": ["indeci2026", "indeci"]
+  },
+  {
+    "id": "kb-desague-canal",
+    "question": "¿Debo limpiar los desagües o canales cercanos?",
+    "answer": "Mantén libres de basura los canales y desagües cercanos cuando sea seguro hacerlo. No abras tapas de buzones de alcantarillado para que entre el agua de lluvia: OTASS advierte que lodo, piedras y basura pueden obstruir el sistema y causar reboses.",
+    "keywords": ["desague", "alcantarillado", "buzon", "canal", "rejilla", "basura", "limpiar drenaje"],
+    "sources": ["indeci", "otass"]
+  },
+  {
+    "id": "kb-mochila",
+    "question": "¿Qué artículos básicos van en la mochila de emergencia?",
+    "answer": "INDECI recomienda agua, alimentos no perecibles, abrigo, linterna, radio a pilas y botiquín. MINSA también aconseja tener lista la mochila; adapta el contenido a las necesidades de tu familia y manténla accesible.",
+    "keywords": ["mochila", "kit emergencia", "linterna", "radio", "botiquin", "alimentos", "abrigo"],
+    "sources": ["indeciLluviaPDF", "minsaGuia"]
+  },
+  {
+    "id": "kb-no-cerca-cauce",
+    "question": "¿Puedo quedarme cerca de una quebrada para mirar la lluvia?",
+    "answer": "No te acerques a ríos, quebradas o laderas inestables durante lluvias intensas. El caudal y los flujos de lodo pueden aumentar rápidamente; mantente en un lugar seguro y sigue avisos oficiales.",
+    "keywords": ["acercarme quebrada", "mirar huaico", "cerca del rio", "cauce", "ladera", "lluvia fuerte"],
+    "sources": ["indeci2026", "indeci"]
+  },
+  {
+    "id": "kb-no-cruzar-agua",
+    "question": "¿Puedo cruzar una calle inundada si el agua parece baja?",
+    "answer": "No cruces zonas inundadas, ríos ni cauces de quebradas, a pie ni en vehículo. La profundidad y la fuerza del agua pueden engañar; aléjate y busca una ruta indicada por las autoridades.",
+    "keywords": ["cruzar agua", "calle inundada", "agua baja", "pasar con carro", "atravesar", "río", "corriente"],
+    "sources": ["indeci2026", "indeci"]
+  },
+  {
+    "id": "kb-puentes",
+    "question": "¿Es seguro pasar por un puente durante una inundación?",
+    "answer": "Evita pasar por puentes durante una emergencia por lluvias: INDECI advierte que pueden tener daños estructurales. No intentes comprobarlo cruzando; sigue los desvíos e instrucciones de las autoridades.",
+    "keywords": ["puente", "puentes", "cruzar puente", "pasar puente", "estructura dañada"],
+    "sources": ["indeci"]
+  },
+  {
+    "id": "kb-no-grabar",
+    "question": "¿Me acerco para grabar un huaico o una inundación?",
+    "answer": "No te detengas a grabar ni tomar fotos. INDECI recuerda que la vida es prioridad; aléjate del peligro y comunica la situación solo desde un lugar seguro.",
+    "keywords": ["grabar", "tomar foto", "video", "huaico", "transmitir", "acercarme a mirar"],
+    "sources": ["indeci"]
+  },
+  {
+    "id": "kb-ganar-altura",
+    "question": "¿Qué hago si el agua empieza a entrar a mi casa?",
+    "answer": "Aléjate del agua y dirígete a un lugar alto y seguro siguiendo las instrucciones oficiales. No cruces agua en movimiento ni regreses por pertenencias; si alguien está en peligro inmediato, llama a emergencias.",
+    "keywords": ["entra agua", "agua en casa", "sube agua", "inundacion vivienda", "ganar altura", "subir a lugar alto"],
+    "sources": ["indeciBoletin2026", "indeci"]
+  },
+  {
+    "id": "kb-electricidad-inundacion",
+    "question": "¿Qué hago con la electricidad si amenaza con inundarse la casa?",
+    "answer": "Aléjate de artefactos y cables eléctricos mojados. Corta el suministro únicamente desde un lugar seco y seguro; nunca pises agua para llegar al tablero. Si no es seguro, evacúa y pide ayuda a la autoridad o empresa eléctrica.",
+    "keywords": ["electricidad", "luz", "cable", "enchufe", "tablero", "cortar corriente", "electrocutar"],
+    "sources": ["indeciBoletin2026", "indeci"]
+  },
+  {
+    "id": "kb-rayos",
+    "question": "¿Qué hago durante una tormenta eléctrica?",
+    "answer": "Aléjate de árboles, postes, torres, antenas y estructuras metálicas. INDECI también recomienda no usar herramientas u objetos metálicos durante una tormenta eléctrica.",
+    "keywords": ["rayo", "rayos", "tormenta electrica", "trueno", "poste", "arbol", "metal"],
+    "sources": ["indeciBoletin2026"]
+  },
+  {
+    "id": "kb-alertas-senamhi",
+    "question": "¿Dónde consulto si SENAMHI emitió un aviso de lluvia?",
+    "answer": "Consulta los avisos meteorológicos de SENAMHI en el enlace oficial. Esos avisos indican áreas potencialmente afectadas, periodo e intensidad prevista; no son una confirmación de que una emergencia ya esté ocurriendo en tu calle.",
+    "keywords": ["aviso senamhi", "pronostico lluvia", "alerta lluvia", "aviso meteorologico", "llovera", "nivel aviso"],
+    "sources": ["senamhiAvisos"]
+  },
+  {
+    "id": "kb-niveles-aviso",
+    "question": "¿Qué significan los niveles amarillo, naranja y rojo de un aviso de lluvia?",
+    "answer": "En los avisos de corto plazo de SENAMHI, amarillo indica intensidad moderada, naranja fuerte y rojo extrema. Revisa siempre el aviso vigente, sus zonas y fechas; los colores no reemplazan las instrucciones de emergencia locales.",
+    "keywords": ["nivel amarillo", "nivel naranja", "nivel rojo", "colores senamhi", "peligrosidad aviso"],
+    "sources": ["senamhiAvisos"]
+  },
+  {
+    "id": "kb-app-alertas-no-oficiales",
+    "question": "¿Las alertas de AlertaVecinal son avisos oficiales?",
+    "answer": "No necesariamente. En la aplicación cada alerta debe mostrar su fuente; puede ser un aviso oficial enlazado, una publicación ingresada por el equipo o un dato de demostración. Verifica los avisos directamente con SENAMHI y las autoridades.",
+    "keywords": ["alerta app oficial", "alertas app", "alertavecinal oficial", "fuente alerta", "dato demo"],
+    "sources": ["senamhiAvisos"]
+  },
+  {
+    "id": "kb-agua-segura",
+    "question": "¿Puedo beber agua de una inundación o de un río?",
+    "answer": "No consumas agua de inundación ni de fuentes que puedan estar contaminadas. MINSA recomienda usar agua potable segura, hervida o embotellada; sigue también los avisos de la empresa de agua y de las autoridades sanitarias.",
+    "keywords": ["beber agua", "agua de rio", "agua inundacion", "agua potable", "hervir agua", "agua segura"],
+    "sources": ["minsaGuia", "minsaDiarreas"]
+  },
+  {
+    "id": "kb-agua-almacenada",
+    "question": "¿Cómo guardo agua para la familia?",
+    "answer": "Guarda agua segura en recipientes limpios, lávalos y escobíllalos, y mantenlos tapados. Si hay dudas sobre la calidad del agua de red, usa agua hervida o embotellada y sigue la indicación sanitaria local.",
+    "keywords": ["guardar agua", "almacenar agua", "recipiente", "bidon", "tapar agua", "tanque agua"],
+    "sources": ["minsaGuia"]
+  },
+  {
+    "id": "kb-lavado-manos",
+    "question": "¿Cuándo debo lavarme las manos después de una inundación?",
+    "answer": "Lávate las manos con agua y jabón antes de comer, después de usar el baño y después de tareas que impliquen contacto con agua contaminada. Si no hay agua limpia, MINSA indica usar desinfectante de manos a base de alcohol.",
+    "keywords": ["lavar manos", "lavado manos", "jabón", "agua contaminada", "desinfectante manos"],
+    "sources": ["minsaGuia"]
+  },
+  {
+    "id": "kb-ninos-agua-estancada",
+    "question": "¿Los niños pueden jugar en charcos o lodo después de la lluvia?",
+    "answer": "No. MINSA recomienda evitar que niñas y niños jueguen con lodo o agua estancada, porque puede estar contaminada y causar enfermedades. Manténlos lejos del área afectada.",
+    "keywords": ["niños charcos", "niños lodo", "jugar agua estancada", "niño inundacion", "agua sucia"],
+    "sources": ["minsaGuia", "minsaInundaciones"]
+  },
+  {
+    "id": "kb-agua-estancada-mosquitos",
+    "question": "¿Cómo reduzco los criaderos de mosquitos después de las lluvias?",
+    "answer": "Elimina el agua estancada cuando puedas hacerlo sin riesgo. Lava, escobilla y tapa recipientes donde se almacena agua; usa mallas y mosquiteros según la orientación de MINSA.",
+    "keywords": ["mosquito", "zancudo", "dengue", "criadero", "agua estancada", "recipientes tapados"],
+    "sources": ["minsaGuia"]
+  },
+  {
+    "id": "kb-proteccion-limpieza",
+    "question": "¿Qué protección uso para limpiar una vivienda inundada?",
+    "answer": "DIGESA recomienda usar guantes, mascarilla y botas antes de limpiar para evitar el contacto directo con agua contaminada, barro y residuos. No inicies la limpieza mientras el lugar siga siendo inseguro.",
+    "keywords": ["limpiar casa", "guantes", "botas", "mascarilla", "proteccion limpieza", "lodo"],
+    "sources": ["digesaLimpieza"]
+  },
+  {
+    "id": "kb-limpieza-orden",
+    "question": "¿Qué retiro primero al limpiar después de una inundación?",
+    "answer": "DIGESA indica retirar primero el agua empozada y el lodo. Cuando el ambiente esté limpio y sin barro, recién se inicia la desinfección.",
+    "keywords": ["limpieza inundacion", "retirar lodo", "agua empozada", "orden limpiar", "primero limpiar"],
+    "sources": ["digesaLimpieza"]
+  },
+  {
+    "id": "kb-lejia-digesa",
+    "question": "¿Qué proporción de lejía recomienda DIGESA para desinfectar tras una inundación?",
+    "answer": "La recomendación publicada por DIGESA es dos cucharaditas de lejía con autorización sanitaria por cada litro de agua. Sigue además las instrucciones de la etiqueta del producto y evita mezclar lejía con otros limpiadores.",
+    "keywords": ["lejia", "cloro", "desinfectar", "proporcion lejia", "dos cucharaditas", "limpieza hogar"],
+    "sources": ["digesaLimpieza"]
+  },
+  {
+    "id": "kb-orden-superficies",
+    "question": "¿En qué orden limpio las superficies después de una inundación?",
+    "answer": "DIGESA recomienda limpiar de arriba hacia abajo: primero superficies superiores o techos, después paredes y al final el piso. Así reduces que la suciedad vuelva a caer sobre superficies ya limpiadas.",
+    "keywords": ["techo paredes piso", "orden superficies", "limpiar de arriba", "paredes inundacion"],
+    "sources": ["digesaLimpieza"]
+  },
+  {
+    "id": "kb-no-barrer-seco",
+    "question": "¿Puedo barrer el lodo seco después de una inundación?",
+    "answer": "DIGESA aconseja realizar la limpieza en húmedo y evitar barrer superficies secas, porque el barrido puede levantar polvo y partículas contaminantes.",
+    "keywords": ["barrer lodo", "barrer seco", "polvo limpieza", "limpieza humeda", "barro seco"],
+    "sources": ["digesaLimpieza"]
+  },
+  {
+    "id": "kb-desinfectar-utensilios",
+    "question": "¿Qué hago con los utensilios que usé para limpiar?",
+    "answer": "Al terminar, limpia y desinfecta los implementos usados, como baldes, escobas y trapeadores, antes de guardarlos. Luego lávate las manos con agua y jabón.",
+    "keywords": ["utensilios", "trapeador", "escoba", "balde", "desinfectar herramientas", "lavarse manos limpieza"],
+    "sources": ["digesaLimpieza"]
+  },
+  {
+    "id": "kb-alimentos-contacto-inundacion",
+    "question": "¿Puedo comer alimentos que tocaron agua de inundación?",
+    "answer": "No consumas alimentos que estuvieron en contacto con agua de inundación. MINSA también recomienda guardar los alimentos en lugares secos y limpios, y cocinar bien los alimentos.",
+    "keywords": ["comida inundacion", "alimentos mojados", "agua contaminada comida", "botar alimentos", "cocinar"],
+    "sources": ["minsaGuia"]
+  },
+  {
+    "id": "kb-lavar-frutas",
+    "question": "¿Cómo lavo frutas y verduras si hubo inundación?",
+    "answer": "MINSA recomienda lavar frutas y verduras con agua potable antes de consumirlas y asegurarse de que los alimentos estén bien cocidos. No uses agua de inundación o de origen dudoso para lavarlos.",
+    "keywords": ["frutas", "verduras", "lavar alimentos", "agua potable alimentos", "cocinar comida"],
+    "sources": ["minsaGuia"]
+  },
+  {
+    "id": "kb-enfermedades-diarreicas",
+    "question": "¿Por qué aumentan las enfermedades diarreicas después de las lluvias?",
+    "answer": "MINSA advierte que las lluvias e inundaciones pueden contaminar fuentes de agua y afectar sistemas de alcantarillado, aumentando el riesgo de enfermedades diarreicas. No tomes agua de procedencia dudosa y consulta a un establecimiento de salud si presentas síntomas.",
+    "keywords": ["diarrea", "enfermedad diarreica", "eda", "agua contaminada", "alcantarillado", "dolor estomago"],
+    "sources": ["minsaDiarreas", "minsaInundaciones"]
+  },
+  {
+    "id": "kb-sintomas-salud",
+    "question": "¿Qué hago si me enfermo después de una inundación?",
+    "answer": "Este asistente no puede diagnosticar ni indicar medicamentos. Acude a un establecimiento de salud o comunícate con la Línea 113 Salud de MINSA si necesitas orientación; ante una emergencia grave, llama a emergencias.",
+    "keywords": ["síntomas", "fiebre", "diarrea", "enfermo", "dolor", "113 salud", "medicamento"],
+    "sources": ["minsaInundaciones"]
+  },
+  {
+    "id": "kb-regresar-casa",
+    "question": "¿Cuándo puedo volver a mi vivienda después de evacuar?",
+    "answer": "Regresa solo cuando las autoridades indiquen que es seguro. Al volver, evita las zonas por donde pasó el huaico o la inundación y no toques cables ni equipos eléctricos mojados.",
+    "keywords": ["volver casa", "regresar vivienda", "retornar", "despues evacuar", "casa segura"],
+    "sources": ["pcm", "indeci"]
+  },
+  {
+    "id": "kb-reportar-app",
+    "question": "¿Un reporte enviado en AlertaVecinal llama a emergencias?",
+    "answer": "No. El reporte ciudadano se comparte en la aplicación según su flujo de revisión, pero no contacta a Policía, Bomberos, SAMU ni Defensa Civil. Para una emergencia inmediata, llama a los servicios correspondientes.",
+    "keywords": ["reporte llama emergencia", "avisa bomberos", "reportar emergencia", "notifica policia", "envia ayuda"],
+    "sources": []
+  },
+  {
+    "id": "kb-ia-no-tiempo-real",
+    "question": "¿El asistente confirma si está ocurriendo un huaico ahora?",
+    "answer": "No. El asistente no observa la calle ni confirma emergencias en tiempo real. Consulta los avisos oficiales de SENAMHI y las indicaciones de las autoridades locales.",
+    "keywords": ["en tiempo real", "esta ocurriendo", "huaico ahora", "confirmar emergencia", "situacion actual"],
+    "sources": ["senamhiAvisos"]
+  },
+  {
+    "id": "kb-avisos-24-horas",
+    "question": "¿Para qué periodo sirve un aviso de lluvia a corto plazo?",
+    "answer": "El servicio de SENAMHI describe avisos de lluvia a corto plazo con pronósticos para las siguientes 24 horas e indica las zonas potencialmente afectadas. Revisa la fecha de emisión y vigencia del aviso consultado.",
+    "keywords": ["cuanto dura aviso", "24 horas", "vigencia aviso", "periodo pronostico", "fecha aviso"],
+    "sources": ["senamhiAvisos"]
+  },
+  {
+    "id": "kb-no-abrir-buzones",
+    "question": "¿Debo abrir una tapa de alcantarillado para que drene el agua de lluvia?",
+    "answer": "No abras tapas de buzones de desagüe para que ingrese agua de lluvia. OTASS advierte que piedras, lodo y basura pueden entrar al alcantarillado, obstruirlo y provocar desbordes.",
+    "keywords": ["abrir buzones", "tapa desague", "alcantarilla", "drenar lluvia", "tapa alcantarillado"],
+    "sources": ["otass"]
+  },
+  {
+    "id": "kb-mallas-mosquiteros",
+    "question": "¿Cómo puedo protegerme de mosquitos después de las lluvias?",
+    "answer": "MINSA recomienda usar mallas en puertas y ventanas, mosquiteros para dormir y eliminar agua estancada que pueda convertirse en criadero. Sigue las indicaciones sanitarias locales sobre repelentes.",
+    "keywords": ["mosquitos casa", "mosquitero", "malla ventanas", "repelente", "zancudos"],
+    "sources": ["minsaGuia"]
+  },
+  {
+    "id": "kb-no-rutas-en-app",
+    "question": "¿Puedo usar una ruta dibujada en esta aplicación para evacuar?",
+    "answer": "No tomes una ruta de esta aplicación como instrucción oficial. Usa rutas y zonas seguras confirmadas por Defensa Civil o tu municipalidad, y sigue las indicaciones vigentes durante la emergencia.",
+    "keywords": ["ruta mapa app", "evacuar por mapa", "ruta albergue", "mapa evacuacion oficial"],
+    "sources": ["indeci2026"]
+  }
+]

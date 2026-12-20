@@ -1,7 +1,7 @@
 import { useId, useState } from 'react'
 import Icon from '../../shared/components/Icon.jsx'
 import { FAQ } from './faq.js'
-import { searchFaq, detectEmergency } from './search.js'
+import { searchFaqMatches, isAssistantTopic, detectEmergency } from './search.js'
 import { SOURCES } from '../prepare/content.js'
 import { askPreventiveAssistant } from './ai.js'
 
@@ -33,7 +33,7 @@ function EmergencyNotice() {
 
 const referenceKeys = [...new Set(FAQ.flatMap(item => item.sources))]
 
-function GeneratedAnswer({ text }) {
+function GeneratedAnswer({ text, sourceKeys = referenceKeys }) {
   return (
     <div className="bubble bubble-answer">
       <p>{text}</p>
@@ -41,7 +41,7 @@ function GeneratedAnswer({ text }) {
         <Icon name="info" size={14} />
         <span>
           Respuesta generada con IA a partir de preguntas frecuentes revisadas; puede equivocarse y no reemplaza indicaciones oficiales.{' '}
-          Referencias generales: {referenceKeys.map((key, i) => <span key={key}>{i > 0 && ' · '}<a href={SOURCES[key].url} target="_blank" rel="noopener noreferrer">{SOURCES[key].name}<span className="sr-only"> (se abre en otra pestaña)</span></a></span>)}.
+          Referencias generales: {sourceKeys.map((key, i) => <span key={key}>{i > 0 && ' · '}<a href={SOURCES[key].url} target="_blank" rel="noopener noreferrer">{SOURCES[key].name}<span className="sr-only"> (se abre en otra pestaña)</span></a></span>)}.
         </span>
       </p>
     </div>
@@ -58,15 +58,21 @@ export default function AssistantPage() {
     const q = question.trim()
     if (!q || pending) return
     const key = Date.now() + Math.random()
-    const matches = preset ? [preset] : []
-    setLog(l => [...l, { q, matches, answer: '', loading: !preset, emergency: detectEmergency(q), key }])
+    const ranked = preset ? [] : searchFaqMatches(q)
+    const matches = preset ? [preset] : ranked.slice(0, 2).map(result => result.item)
+    const directAnswer = preset || (ranked[0]?.score >= 5 ? ranked[0].item : null)
+    const allowAi = ranked.length > 0 || isAssistantTopic(q)
+    setLog(l => [...l, { q, matches: directAnswer ? [directAnswer] : matches, answer: '', loading: !directAnswer && allowAi, emergency: detectEmergency(q), key }])
     setText('')
-    if (preset) return
+    if (directAnswer || !allowAi) return
 
     setPending(true)
     try {
-      const answer = await askPreventiveAssistant(q)
-      setLog(l => l.map(entry => entry.key === key ? { ...entry, answer, loading: false } : entry))
+      // Solo enviamos a Gemini las referencias más relacionadas con la consulta.
+      const references = ranked.length ? ranked.slice(0, 3).map(result => result.item) : FAQ
+      const answer = await askPreventiveAssistant(q, references)
+      const answerSources = [...new Set(references.flatMap(item => item.sources))]
+      setLog(l => l.map(entry => entry.key === key ? { ...entry, answer, answerSources, loading: false } : entry))
     } catch (error) {
       const errorText = `${error?.code || ''} ${error?.message || ''}`
       const rateLimited = /429|resource.?exhausted|quota|too many requests/i.test(errorText)
@@ -74,7 +80,7 @@ export default function AssistantPage() {
       if (import.meta.env.DEV) {
         console.warn('[AlertaVecinal] Firebase AI Logic falló:', { code: error?.code, message: error?.message })
       }
-      const fallback = searchFaq(q).slice(0, 2)
+      const fallback = matches
       const failureMessage = rateLimited
         ? 'La IA alcanzó temporalmente su límite de solicitudes. No necesitas una clave propia de Gemini. Espera unos minutos y vuelve a intentar; mientras tanto, usa los temas frecuentes.'
         : unavailable
@@ -103,7 +109,7 @@ export default function AssistantPage() {
             {entry.loading
               ? <p className="bubble bubble-answer" role="status">Estoy preparando una orientación…</p>
               : entry.answer
-                ? <GeneratedAnswer text={entry.answer} />
+                ? <GeneratedAnswer text={entry.answer} sourceKeys={entry.answerSources} />
                 : <>
                   {entry.failureMessage && <p className="bubble bubble-answer" role="status">{entry.failureMessage}</p>}
                   {entry.matches.length

@@ -3,14 +3,15 @@ import { normalizeText } from '../../shared/lib/format.js'
 import { FAQ, EMERGENCY_WORDS } from './faq.js'
 
 const STOP = new Set(['que', 'como', 'donde', 'cuando', 'hago', 'debo', 'una', 'uno', 'los', 'las', 'del', 'por', 'para', 'con', 'mis', 'mi', 'hay', 'esta', 'este', 'puedo', 'hacer', 'si'])
+const TOPIC_TERMS = ['fenomeno del nino', 'lluvia', 'llueve', 'lluvioso', 'precipitacion', 'inundacion', 'huaico', 'quebrada', 'evacuacion', 'evacuar', 'mochila', 'emergencia', 'prevencion', 'riesgo', 'salud', 'medicina', 'medicamento', 'albergue', 'refugio', 'alerta', 'senamhi', 'indeci', 'reporte', 'reportar', 'agua contaminada', 'punto de encuentro']
 
 export function detectEmergency(text) {
   const t = normalizeText(text)
   return EMERGENCY_WORDS.some(w => t.includes(normalizeText(w)))
 }
 
-/** Devuelve las preguntas ordenadas por coincidencia (solo las que tienen puntaje > 0). */
-export function searchFaq(text, faq = FAQ) {
+/** Devuelve las preguntas y su puntaje para decidir cuándo basta una respuesta revisada. */
+export function searchFaqMatches(text, faq = FAQ) {
   const t = normalizeText(text)
   const tokens = t.split(/[^a-zñ0-9]+/).filter(w => w.length > 2 && !STOP.has(w))
   if (!tokens.length) return []
@@ -30,5 +31,13 @@ export function searchFaq(text, faq = FAQ) {
     .sort((a, b) => b.score - a.score)
     // Solo respuestas cercanas a la mejor coincidencia (evita respuestas por una palabra suelta)
     .filter((x, _, list) => x.score >= list[0].score * 0.6)
-    .map(x => x.item)
+}
+
+/** Devuelve las preguntas ordenadas por coincidencia (solo las que tienen puntaje > 0). */
+export const searchFaq = (text, faq = FAQ) => searchFaqMatches(text, faq).map(x => x.item)
+
+/** Limita Gemini al propósito preventivo de la app cuando la búsqueda FAQ no encontró tema. */
+export const isAssistantTopic = text => {
+  const normalized = normalizeText(text)
+  return TOPIC_TERMS.some(term => normalized.includes(normalizeText(term)))
 }
