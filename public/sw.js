@@ -15,19 +15,28 @@ async function cacheShell(response) {
   const cache = await caches.open(CACHE_NAME)
   await cache.put(INDEX_URL, response.clone())
   await Promise.all(urls.map(async url => {
-  const asset = await fetch(url, { cache: 'no-cache' })
+    try {
+      const asset = await fetch(url, { cache: 'no-cache' })
 
-  if (!asset.ok) {
-    if (url === ICON_URL) {
-      console.warn('[AlertaVecinal SW] No se pudo guardar el icono:', url)
-      return
+      if (!asset.ok) {
+        if (url === ICON_URL) {
+          console.warn('[AlertaVecinal SW] No se pudo guardar el icono:', url)
+          return
+        }
+
+        throw new Error(`No se pudo guardar ${url} para uso sin conexión.`)
+      }
+
+      await cache.put(url, asset)
+    } catch (error) {
+      if (url === ICON_URL) {
+        console.warn('[AlertaVecinal SW] No se pudo guardar el icono:', error)
+        return
+      }
+
+      throw error
     }
-
-    throw new Error(`No se pudo guardar ${url} para uso sin conexión.`)
-  }
-
-  await cache.put(url, asset)
-}))
+  }))
 }
 
 self.addEventListener('install', event => {

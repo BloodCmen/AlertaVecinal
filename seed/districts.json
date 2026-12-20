@@ -1,38 +1,14 @@
 [
- {
-  "id": "trujillo",
-  "name": "Trujillo",
-  "centerLat": -8.1116,
-  "centerLng": -79.0288,
-  "zoom": 14,
-  "verification": "demo",
-  "source": "Encuadre aproximado de demostración"
- },
- {
-  "id": "el-porvenir",
-  "name": "El Porvenir",
-  "centerLat": -8.078,
-  "centerLng": -79.005,
-  "zoom": 14,
-  "verification": "demo",
-  "source": "Encuadre aproximado de demostración"
- },
- {
-  "id": "la-esperanza",
-  "name": "La Esperanza",
-  "centerLat": -8.077,
-  "centerLng": -79.045,
-  "zoom": 14,
-  "verification": "demo",
-  "source": "Encuadre aproximado de demostración"
- },
- {
-  "id": "victor-larco",
-  "name": "Víctor Larco Herrera",
-  "centerLat": -8.135,
-  "centerLng": -79.05,
-  "zoom": 14,
-  "verification": "demo",
-  "source": "Encuadre aproximado de demostración"
- }
+  {"id":"trujillo","name":"Trujillo","centerLat":-8.1116,"centerLng":-79.0288,"zoom":14,"verification":"sin verificar","source":"Centro urbano aproximado para encuadre; no representa el límite distrital. Validar con cartografía oficial."},
+  {"id":"alto-trujillo","name":"Alto Trujillo","centerLat":-8.06273,"centerLng":-79.00998,"zoom":13,"verification":"sin verificar","source":"Centro urbano aproximado para encuadre; no representa el límite distrital. Validar con cartografía oficial."},
+  {"id":"el-porvenir","name":"El Porvenir","centerLat":-8.078,"centerLng":-79.005,"zoom":14,"verification":"sin verificar","source":"Centro urbano aproximado para encuadre; no representa el límite distrital. Validar con cartografía oficial."},
+  {"id":"florencia-de-mora","name":"Florencia de Mora","centerLat":-8.0812583,"centerLng":-79.0233778,"zoom":15,"verification":"sin verificar","source":"Centro urbano aproximado para encuadre; no representa el límite distrital. Validar con cartografía oficial."},
+  {"id":"huanchaco","name":"Huanchaco","centerLat":-8.08144,"centerLng":-79.11907,"zoom":13,"verification":"sin verificar","source":"Centro urbano aproximado para encuadre; no representa el límite distrital. Validar con cartografía oficial."},
+  {"id":"la-esperanza","name":"La Esperanza","centerLat":-8.077,"centerLng":-79.045,"zoom":14,"verification":"sin verificar","source":"Centro urbano aproximado para encuadre; no representa el límite distrital. Validar con cartografía oficial."},
+  {"id":"laredo","name":"Laredo","centerLat":-8.08965,"centerLng":-78.9602,"zoom":13,"verification":"sin verificar","source":"Centro urbano aproximado para encuadre; no representa el límite distrital. Validar con cartografía oficial."},
+  {"id":"moche","name":"Moche","centerLat":-8.17111,"centerLng":-79.00917,"zoom":14,"verification":"sin verificar","source":"Centro urbano aproximado para encuadre; no representa el límite distrital. Validar con cartografía oficial."},
+  {"id":"poroto","name":"Poroto","centerLat":-8.0114639,"centerLng":-78.7679833,"zoom":12,"verification":"sin verificar","source":"Centro urbano aproximado para encuadre; no representa el límite distrital. Validar con cartografía oficial."},
+  {"id":"salaverry","name":"Salaverry","centerLat":-8.2213944,"centerLng":-78.9763806,"zoom":13,"verification":"sin verificar","source":"Centro urbano aproximado para encuadre; no representa el límite distrital. Validar con cartografía oficial."},
+  {"id":"simbal","name":"Simbal","centerLat":-7.9763472,"centerLng":-78.8136333,"zoom":12,"verification":"sin verificar","source":"Centro urbano aproximado para encuadre; no representa el límite distrital. Validar con cartografía oficial."},
+  {"id":"victor-larco","name":"Víctor Larco Herrera","centerLat":-8.135,"centerLng":-79.05,"zoom":14,"verification":"sin verificar","source":"Centro urbano aproximado para encuadre; no representa el límite distrital. Validar con cartografía oficial."}
 ]

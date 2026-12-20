@@ -108,6 +108,7 @@ function Shell() {
       <footer className="footer">
         <p><strong>Emergencias:</strong> Policía <a href="tel:105">105</a> · Bomberos <a href="tel:116">116</a> · SAMU <a href="tel:106">106</a></p>
         <p>Esta aplicación orienta, pero no reemplaza a Defensa Civil, a los servicios de emergencia ni al personal de salud.</p>
+        <p><a className="btn btn-quiet" href={href(ADMIN_PATH)}>Acceso del equipo</a></p>
       </footer>
     </>
   )

@@ -32,7 +32,7 @@ export default function MapPage() {
         <div>
           <p><strong>Referencia histórica, no instrucción vigente:</strong> la capa verde muestra cuatro lugares llamados “zonas seguras” en un mapa de ANA de 2015 para la quebrada San Ildefonso. Sus coordenadas se trazaron de forma aproximada; no se confirmó que sigan disponibles ni que hoy sean seguros. No uses estos puntos para decidir una evacuación: sigue a Defensa Civil y a tu municipalidad.</p>
           <p><a href={ANA_SAFE_MAP_URL} target="_blank" rel="noopener noreferrer">Consultar el mapa original de ANA en SIGRID<span className="sr-only"> (se abre en otra pestaña)</span></a></p>
-          {d?.verification === 'demo' && <p>El encuadre de {district} es aproximado y de demostración: no representa los límites oficiales del distrito.</p>}
+          {d && d.verification !== 'verificado' && <p>El encuadre de {district} es aproximado o no está verificado; no representa los límites oficiales del distrito.</p>}
         </div>
       </div>
 

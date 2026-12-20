@@ -1,13 +1,9 @@
 // Distritos: única fuente de verdad para selector, mapa, formularios, importador y reglas.
 // Los encuadres de mapa son APROXIMADOS y de DEMOSTRACIÓN: no representan límites ni centroides oficiales.
 import { VERIFICATION, normalizeVerification } from '../../shared/lib/verification.js'
+import districtsSeed from '../../../seed/districts.json'
 
-export const DEFAULT_DISTRICTS = [
-  { id: 'trujillo', name: 'Trujillo', centerLat: -8.1116, centerLng: -79.0288, zoom: 14, verification: 'demo', source: 'Encuadre aproximado de demostración' },
-  { id: 'el-porvenir', name: 'El Porvenir', centerLat: -8.078, centerLng: -79.005, zoom: 14, verification: 'demo', source: 'Encuadre aproximado de demostración' },
-  { id: 'la-esperanza', name: 'La Esperanza', centerLat: -8.077, centerLng: -79.045, zoom: 14, verification: 'demo', source: 'Encuadre aproximado de demostración' },
-  { id: 'victor-larco', name: 'Víctor Larco Herrera', centerLat: -8.135, centerLng: -79.05, zoom: 14, verification: 'demo', source: 'Encuadre aproximado de demostración' },
-]
+export const DEFAULT_DISTRICTS = districtsSeed
 
 /** Vista general cuando se eligen "todos los distritos" (aproximada, demostración). */
 export const REGION_VIEW = { center: [-8.105, -79.03], zoom: 12 }
