@@ -5,13 +5,14 @@ import { ErrorPanel, Loading } from '../../shared/components/States.jsx'
 import Icon from '../../shared/components/Icon.jsx'
 import { REGION_VIEW } from '../districts/model.js'
 import { buildMarkers, LAYERS } from './layers.js'
+import { ANA_SAFE_MAP_URL, HISTORICAL_SAFE_PLACES } from './historicalSafePlaces.js'
 
 export default function MapPage() {
   const { district, districts, reports, help, zones } = useAppData()
   const [hidden, setHidden] = useState([])
   const [selectedId, setSelectedId] = useState(null)
 
-  const all = useMemo(() => buildMarkers({ reports: reports.items, help: help.items, zones: zones.items }), [reports.items, help.items, zones.items])
+  const all = useMemo(() => buildMarkers({ reports: reports.items, help: help.items, zones: zones.items, safePlaces: HISTORICAL_SAFE_PLACES }), [reports.items, help.items, zones.items])
   const inZone = useMemo(() => (district === ALL ? all : all.filter(m => m.district === district)), [all, district])
   const visible = useMemo(() => inZone.filter(m => !hidden.includes(m.kind)), [inZone, hidden])
   const counts = Object.fromEntries(LAYERS.map(l => [l.key, inZone.filter(m => m.kind === l.key).length]))
@@ -29,7 +30,8 @@ export default function MapPage() {
       <div className="panel panel-warn">
         <Icon name="alert" size={20} />
         <div>
-          <p><strong>Este mapa no muestra rutas seguras.</strong> No hay rutas de evacuación validadas por una autoridad en esta aplicación: sigue las indicaciones de Defensa Civil y de tu municipalidad.</p>
+          <p><strong>Referencia histórica, no instrucción vigente:</strong> la capa verde muestra cuatro lugares llamados “zonas seguras” en un mapa de ANA de 2015 para la quebrada San Ildefonso. Sus coordenadas se trazaron de forma aproximada; no se confirmó que sigan disponibles ni que hoy sean seguros. No uses estos puntos para decidir una evacuación: sigue a Defensa Civil y a tu municipalidad.</p>
+          <p><a href={ANA_SAFE_MAP_URL} target="_blank" rel="noopener noreferrer">Consultar el mapa original de ANA en SIGRID<span className="sr-only"> (se abre en otra pestaña)</span></a></p>
           {d?.verification === 'demo' && <p>El encuadre de {district} es aproximado y de demostración: no representa los límites oficiales del distrito.</p>}
         </div>
       </div>

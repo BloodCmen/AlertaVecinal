@@ -49,6 +49,7 @@ function Shell() {
   const route = useRoute()
   const mainRef = useRef(null)
   const previous = useRef(route)
+  const [online, setOnline] = useState(() => navigator.onLine)
   useEffect(() => {
     // Solo al CAMBIAR de sección (no en la carga inicial): lleva el foco al contenido para lectores de pantalla.
     if (previous.current === route) return
@@ -56,6 +57,16 @@ function Shell() {
     window.scrollTo(0, 0)
     mainRef.current?.focus()
   }, [route])
+  useEffect(() => {
+    const markOnline = () => setOnline(true)
+    const markOffline = () => setOnline(false)
+    window.addEventListener('online', markOnline)
+    window.addEventListener('offline', markOffline)
+    return () => {
+      window.removeEventListener('online', markOnline)
+      window.removeEventListener('offline', markOffline)
+    }
+  }, [])
 
   const Page = route ? PAGES[route] : NotFound
   return (
@@ -87,6 +98,7 @@ function Shell() {
             ? 'Modo demostración: datos ficticios. Los reportes que envíes quedan solo en este navegador.'
             : 'AlertaVecinal no es un sistema oficial de alerta. Ante una emergencia, llama a los servicios de emergencia.'}
         </p>
+        {!online && <p className="offline-banner" role="status"><Icon name="info" size={18} /><span><strong>Sin conexión.</strong> La página y el contenido de preparación guardados pueden seguir disponibles. Alertas actuales, mapa en vivo, reportes y Gemini necesitan internet; los datos guardados podrían estar desactualizados.</span></p>}
         <ErrorBoundary key={route || 'not-found'}>
           <Suspense fallback={<Loading />}>
             <Page />

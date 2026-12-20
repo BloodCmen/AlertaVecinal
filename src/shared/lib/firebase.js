@@ -3,14 +3,14 @@
 import { initializeApp } from 'firebase/app'
 import { getFirestore } from 'firebase/firestore'
 import { getAuth } from 'firebase/auth'
-import { initializeAppCheck, ReCaptchaV3Provider } from 'firebase/app-check'
+import { initializeAppCheck, ReCaptchaEnterpriseProvider } from 'firebase/app-check'
 
 const env = import.meta.env
 const REQUIRED = ['VITE_FIREBASE_API_KEY', 'VITE_FIREBASE_PROJECT_ID', 'VITE_FIREBASE_APP_ID']
 
 export const missingFirebaseVars = REQUIRED.filter(k => !env[k])
 
-let app = null
+export let app = null
 export let db = null
 export let auth = null
 export let initError = null
@@ -24,10 +24,10 @@ if (missingFirebaseVars.length === 0) {
       projectId: env.VITE_FIREBASE_PROJECT_ID,
       appId: env.VITE_FIREBASE_APP_ID,
     })
-    // App Check es opcional: solo se activa si el equipo configuró una clave de reCAPTCHA v3.
+    // App Check usa la clave de sitio de reCAPTCHA Enterprise configurada en .env.local.
     if (env.VITE_FIREBASE_APPCHECK_SITE_KEY) {
       initializeAppCheck(app, {
-        provider: new ReCaptchaV3Provider(env.VITE_FIREBASE_APPCHECK_SITE_KEY),
+        provider: new ReCaptchaEnterpriseProvider(env.VITE_FIREBASE_APPCHECK_SITE_KEY),
         isTokenAutoRefreshEnabled: true,
       })
       appCheckEnabled = true
