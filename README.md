@@ -1,151 +1,221 @@
-# AlertaVecinal (MVP)
+# AlertaVecinal
 
-Aplicación web para orientar a la población antes, durante y después de lluvias intensas, inundaciones y huaicos asociados al Fenómeno El Niño.
-Tiene seis módulos conectados por el mismo selector de distrito: **Alertas**, **Mapa de riesgos**, **Reporte ciudadano**, **Preparación**, **Asistente** y **Salud y ayuda**. Además incluye un panel de administración privado.
+AlertaVecinal es una aplicación web comunitaria que reúne orientación para prepararse ante lluvias intensas, inundaciones y huaicos relacionados con el Fenómeno El Niño. Su ámbito piloto es la provincia de Trujillo, La Libertad.
 
-> **No es un sistema oficial de alerta.** Los datos incluidos son ficticios y están rotulados como demostración. No la uses en emergencias reales sin cargar y validar información oficial.
+La aplicación integra seis módulos: **Inicio y alertas**, **Mapa de riesgos**, **Reporte ciudadano**, **Preparación**, **Asistente** y **Salud y ayuda**. También incluye un panel de administración privado.
 
-Tecnología: React + Vite, Firebase (Firestore y Authentication), Cloudinary y Leaflet con OpenStreetMap. No tiene backend propio.
+> **Aviso:** AlertaVecinal es un prototipo académico y no es un sistema oficial de alerta ni de atención de emergencias. Sus reportes no se verifican automáticamente y sus datos pueden estar incompletos o desactualizados. Consulta siempre a las autoridades y fuentes oficiales.
 
-## Ejecutar
+## Funcionalidades
 
-Requiere Node 22.12 o superior.
+- **Inicio y alertas:** muestra alertas registradas para el distrito seleccionado e indica su procedencia.
+- **Mapa de riesgos:** presenta reportes publicados, centros de salud, puntos de ayuda y zonas vulnerables disponibles en los datos de la aplicación.
+- **Reporte ciudadano:** permite enviar una descripción, distrito, ubicación y, opcionalmente, una fotografía. Los reportes nuevos quedan pendientes de revisión.
+- **Preparación:** contiene guías y una lista de preparación cuyo progreso se guarda en el navegador.
+- **Asistente:** combina preguntas frecuentes revisadas con respuestas generadas por Gemini mediante Firebase AI Logic. La IA puede fallar o equivocarse; las preguntas frecuentes sirven como alternativa.
+- **Salud y ayuda:** muestra los centros y puntos de apoyo cargados en la aplicación, junto con su fuente y estado de verificación cuando están disponibles.
+- **Panel de administración:** permite revisar reportes y administrar datos mediante formularios o importación de JSON.
+
+## Tecnologías
+
+- React y Vite
+- Firebase Authentication y Cloud Firestore
+- Firebase App Check con reCAPTCHA Enterprise
+- Firebase AI Logic para el asistente con Gemini
+- Cloudinary para las fotografías opcionales de reportes
+- Leaflet y OpenStreetMap para el mapa
+- Netlify para el despliegue web
+
+La aplicación no tiene un servidor propio. Las funciones que consultan Firebase, Gemini, Cloudinary o los mosaicos del mapa requieren conexión a Internet.
+
+## Requisitos
+
+- Node.js 22.12 o superior
+- npm
+
+## Instalación y ejecución
 
 ```bash
 npm install
-npm run dev      # desarrollo
-npm test         # pruebas (node --test, sin dependencias extra)
-npm run build    # producción → dist/
+npm run dev
 ```
 
-Si no hay variables de Firebase, la app arranca en **modo demo**. En ese modo usa los archivos `seed/*.json` y los reportes quedan solo en ese navegador.
+Vite mostrará la dirección local para abrir la aplicación en el navegador.
+
+Otros comandos disponibles:
+
+```bash
+npm test       # Ejecuta las pruebas automatizadas del proyecto
+npm run build  # Genera la versión de producción en dist/
+npm run preview # Sirve localmente la versión compilada
+```
+
+Sin las variables obligatorias de Firebase, la aplicación se inicia en **modo demo**. Los datos de ejemplo se cargan desde los archivos del proyecto y los reportes enviados se guardan únicamente en el navegador.
 
 ## Variables de entorno
 
-Copia `.env.example` como `.env.local`. `.env.local` está en `.gitignore`: **nunca lo subas al repositorio**.
+Crea un archivo llamado `.env.local` en la carpeta principal del proyecto. El repositorio no incluye `.env.example`; completa los valores con la configuración de tus servicios.
 
-| Variable | Uso |
-|---|---|
-| `VITE_FIREBASE_API_KEY`, `VITE_FIREBASE_PROJECT_ID`, `VITE_FIREBASE_APP_ID` | Obligatorias para salir del modo demo |
-| `VITE_FIREBASE_AUTH_DOMAIN` | Necesaria para iniciar sesión en el panel |
-| `VITE_CLOUDINARY_CLOUD_NAME`, `VITE_CLOUDINARY_UPLOAD_PRESET` | Fotos de los reportes (opcional) |
-| `VITE_FIREBASE_APPCHECK_SITE_KEY` | Firebase App Check con reCAPTCHA v3 (opcional) |
+```dotenv
+VITE_FIREBASE_API_KEY=
+VITE_FIREBASE_AUTH_DOMAIN=
+VITE_FIREBASE_PROJECT_ID=
+VITE_FIREBASE_APP_ID=
 
-Las variables `VITE_*` terminan dentro del sitio publicado y son visibles para cualquiera. Por eso **no pongas secretos en ellas**: nada de API Secret de Cloudinary ni claves de IA. La configuración web de Firebase puede ser pública; la protección real la dan las reglas de Firestore.
+VITE_FIREBASE_APPCHECK_SITE_KEY=
 
-## Firebase
+VITE_CLOUDINARY_CLOUD_NAME=
+VITE_CLOUDINARY_UPLOAD_PRESET=
 
-1. Crea un proyecto, una app web y una base de datos Firestore.
-2. **Authentication → Método de acceso:** activa **Correo y contraseña**.
-3. **Authentication → Usuarios → Agregar usuario.** Crea la cuenta del administrador con una contraseña fuerte y copia su **UID**.
-4. **Firestore → Datos:** crea la colección `admins` y dentro un documento cuyo **ID sea ese UID**. El contenido puede ser, por ejemplo, `{ "nota": "administrador" }`.
-   La app no puede escribir en `admins`: solo se edita desde la consola.
-   Alternativa: asignar el custom claim `admin: true` con el Admin SDK.
-5. **Publica las reglas:** `npx firebase-tools deploy --only firestore:rules`, o copia `firestore.rules` en la consola.
-6. Entra a `tu-sitio/#/admin`, inicia sesión y carga los datos con **Importar JSON**. En `seed/` hay ejemplos ficticios.
+VITE_GEMINI_MODEL=gemini-4-hydrogen
+```
 
-Si alguien inicia sesión y no es administrador, el panel lo indica y le muestra su UID para que lo habilites. Ocultar el enlace no es una medida de seguridad: el acceso real lo controlan Authentication y las reglas.
+Las tres variables obligatorias para conectar Firebase son `VITE_FIREBASE_API_KEY`, `VITE_FIREBASE_PROJECT_ID` y `VITE_FIREBASE_APP_ID`. `VITE_FIREBASE_AUTH_DOMAIN` se utiliza para la autenticación del panel.
 
-### Colecciones
+`VITE_FIREBASE_APPCHECK_SITE_KEY` corresponde a la clave pública de sitio de reCAPTCHA Enterprise registrada para Firebase App Check. Aunque App Check puede quedar desactivado en el resto de la aplicación, **el asistente con Gemini lo necesita en esta implementación**.
 
-| Colección | Lectura pública | Escritura |
+`VITE_GEMINI_MODEL` es opcional; si se omite, la aplicación usa el modelo configurado por defecto en `src/features/assistant/ai.js`. El modelo disponible depende de la configuración y cuota del servicio.
+
+Las variables que empiezan con `VITE_` quedan incorporadas en el código del navegador y son visibles para quienes visitan el sitio. No pongas en ellas contraseñas, claves privadas ni secretos. En particular, no agregues el API Secret de Cloudinary ni credenciales privadas. La configuración web de Firebase y la clave pública de sitio de App Check no son secretos; la seguridad de Firestore depende principalmente de sus reglas.
+
+## Configuración de Firebase
+
+1. Crea o selecciona el proyecto de Firebase y registra una aplicación web.
+2. Crea la base de datos de Cloud Firestore.
+3. En **Authentication → Método de acceso**, activa **Correo y contraseña**.
+4. En **Authentication → Usuarios**, crea la cuenta administradora y copia su UID.
+5. En Firestore, crea la colección `admins` y un documento cuyo ID sea exactamente el UID del administrador. El contenido puede ser, por ejemplo, `{ "nota": "administrador" }`.
+6. Publica las reglas del archivo `firestore.rules` desde Firebase Console o mediante Firebase CLI:
+
+   ```bash
+   npx firebase-tools deploy --only firestore:rules
+   ```
+
+7. Registra la aplicación web en Firebase App Check con reCAPTCHA Enterprise y agrega la clave de sitio a `.env.local`.
+8. Para utilizar Gemini, habilita Firebase AI Logic en el proyecto y confirma que el modelo elegido esté disponible.
+9. Reinicia Vite después de cambiar `.env.local`.
+10. Abre `tu-sitio/#/admin`, inicia sesión y confirma que el usuario tenga su documento `admins/{uid}`.
+
+La colección `admins` no se puede modificar desde la aplicación. Un usuario autenticado que no tenga autorización administrativa no puede administrar los datos. Ocultar el enlace al panel no reemplaza los controles de Authentication y Firestore.
+
+### Colecciones de Firestore
+
+| Colección | Lectura | Escritura |
 |---|---|---|
-| `alerts` | Sí | Solo administración (con validación) |
-| `reports` | **Solo** las que tienen `status: "publicado"` | Cualquiera puede **crear** un reporte (siempre nace `pendiente`, con campos y valores fijos). Solo administración modera o borra. |
-| `helpPoints`, `riskZones`, `districts` | Sí | Solo administración (con validación) |
-| `admins` | Cada usuario solo puede leer su propio documento | Nadie desde la app |
+| `alerts` | Pública | Solo administradores |
+| `reports` | Públicos únicamente los documentos con `status: "publicado"`; el administrador también puede leer los demás | Cualquier visitante puede crear un reporte que nace `pendiente`; solo administradores pueden moderarlo o eliminarlo |
+| `helpPoints` | Pública | Solo administradores |
+| `riskZones` | Pública | Solo administradores |
+| `districts` | Pública | Solo administradores |
+| `admins` | Cada usuario autenticado puede leer su propio documento | No se puede escribir desde la aplicación |
 
-Las reglas niegan por defecto todo lo no contemplado. Validan tipos, longitudes, rangos de latitud y longitud, estados permitidos y campos aceptados.
-Una alerta `oficial`, o un dato marcado `verificado`, exige su enlace de fuente.
+Las reglas deniegan por defecto las operaciones que no estén permitidas. También validan campos, tipos, longitudes, coordenadas y estados. Las alertas marcadas como oficiales y los datos marcados como verificados deben incluir una URL de fuente.
 
-Las reglas **no se probaron en el emulador de Firebase** durante esta entrega (ver Limitaciones). La prueba `tests/rules.test.js` solo comprueba que sus listas coincidan con las de la app. Antes de publicar, pruébalas con:
+Antes de publicar cambios en las reglas, pruébalas en el emulador de Firebase:
 
 ```bash
 npx firebase-tools emulators:start --only firestore
 ```
 
-### Compatibilidad con datos anteriores
+La prueba automatizada `tests/rules.test.js` compara listas de valores de las reglas con las del proyecto; no sustituye una prueba de permisos en el emulador.
 
-La app lee los documentos creados con la versión anterior. Los adapta así:
-- `source` pasa a ser `sourceType`.
-- `verified` pasa a ser `verification`.
-- El estado `sin verificar` pasa a ser `pendiente`.
-- Si a un punto de ayuda le falta el distrito, se deduce de su dirección.
-- "Víctor Larco" pasa a ser "Víctor Larco Herrera".
+### Reportes anteriores
 
-Los reportes antiguos `sin verificar` **dejan de ser públicos** hasta que un administrador los publique.
+Los reportes nuevos se crean con estado `pendiente` y no son visibles públicamente hasta que un administrador los publique. Los documentos antiguos con estado `sin verificar` se interpretan como pendientes y deben revisarse desde el panel antes de publicarse.
 
-## Cloudinary (fotos de reportes)
+## Configuración de Cloudinary
 
-La subida usa un **upload preset sin firma** (unsigned), así que no hay secretos en el cliente. Como cualquiera puede usar ese preset, configúralo restringido en *Settings → Upload → Upload presets*:
-- **Formatos permitidos:** `jpg, png, webp`.
-- **Tamaño máximo:** 5 MB, el mismo límite que valida la app.
-- **Carpeta fija:** por ejemplo `alertavecinal/reportes`.
-- **Transformación entrante** que reduzca el tamaño, por ejemplo `c_limit,w_1600`.
-- **Moderación automática** si tu plan la incluye.
+Las fotografías opcionales se cargan desde el navegador mediante un **upload preset sin firma**. Configura el preset para limitar su uso:
 
-En Firestore solo se guarda la `secure_url` que devuelve Cloudinary. Las reglas aceptan únicamente URLs de `https://res.cloudinary.com/`. Si la foto falla, el reporte se envía sin ella y se le avisa a la persona.
-Para producción conviene la carga firmada, que necesita un backend o una Cloud Function.
+- Permite únicamente los formatos necesarios, como JPG, PNG y WebP.
+- Establece un tamaño máximo de 5 MB.
+- Asigna una carpeta fija para las fotografías de reportes.
+- Configura una transformación que reduzca dimensiones y peso, si está disponible en tu cuenta.
+
+Firestore almacena la URL segura devuelta por Cloudinary, no el archivo. Si la carga de una fotografía falla, la persona puede enviar el reporte sin imagen.
+
+Al ser un preset sin firma, no debe considerarse una barrera completa contra abuso. Una carga firmada requiere un servicio del lado servidor o una Cloud Function.
 
 ## Datos y contenido
 
-| Qué | Dónde |
+| Contenido | Ubicación |
 |---|---|
-| Datos de demostración (alertas, puntos, zonas, distritos) | `seed/*.json`, que usan el modo demo y el importador |
+| Datos JSON para demostraciones e importación | `seed/*.json` |
 | Reportes de ejemplo del modo demo | `src/demo/reports.js` |
-| Guías de preparación, checklist y fuentes | `src/features/prepare/content.js` |
-| Preguntas frecuentes del asistente | `src/features/assistant/faq.js` |
-| Distritos por defecto | `src/features/districts/model.js` |
+| Guías y checklist | `src/features/prepare/content.js` |
+| Preguntas frecuentes y base de referencia del asistente | `src/features/assistant/faq.js` |
+| Distritos predeterminados | `src/features/districts/model.js` |
 
-Las coordenadas de los distritos son un **encuadre aproximado de demostración**: no representan límites oficiales.
-No hay rutas de evacuación: el mapa lo indica y remite a las autoridades.
-Las zonas vulnerables y los puntos de ayuda de ejemplo son ficticios.
-El teléfono y el horario de un punto solo se muestran si está `verificado`.
+Revisa la procedencia y el estado de cada registro antes de presentarlo como información real o vigente. Los datos de demostración no deben utilizarse para orientar una emergencia. Las coordenadas de encuadre de los distritos no representan límites oficiales.
 
-Para importar, cada registro necesita un `id` estable. Volver a importarlo actualiza el registro en lugar de duplicarlo. La importación se guarda solo si **todos** los registros son válidos, en lotes de 400.
+El mapa no certifica zonas seguras ni rutas de evacuación. El teléfono y el horario de un punto de ayuda solo deben mostrarse cuando estén verificados según los datos cargados.
 
-## Estructura
-
-```
-src/
-  app/            App, rutas con hash (#/mapa…), límite de errores, 404, estado compartido
-  shared/         componentes (mapa, estados, iconos), hooks y servicios (Firebase, validación, formato)
-  features/
-    alerts/       modelo y vigencia de alertas, Inicio
-    map/          capas y página del mapa
-    reports/      modelo, Cloudinary, envío y formulario
-    prepare/      guías, checklist (localStorage)
-    assistant/    preguntas frecuentes y búsqueda
-    help/         salud y puntos de ayuda
-    riskZones/    modelo de zonas vulnerables
-    districts/    modelo de distritos
-    admin/        panel: moderación, formularios, importador
-  demo/           reportes de ejemplo
-seed/             datos de demostración (JSON)
-tests/            pruebas con node --test
-```
-
-Los modelos de cada módulo (`model.js`) son JavaScript puro. Los usan los formularios, el importador y las pruebas. Las pantallas no llaman a Firestore directamente.
-
-## Desplegar
-
-- **Firebase Hosting:** `npm run build` y luego `npx firebase-tools deploy`.
-- **Vercel o Netlify:** preset Vite. Agrega las variables `VITE_*` en el panel del proveedor.
-
-Como la navegación usa `#/`, no hace falta configurar redirecciones.
+En el panel de importación, cada registro necesita un `id` estable. Al importar un registro con el mismo ID, se actualiza en lugar de duplicarse. La importación se guarda únicamente si todos los registros pasan la validación.
 
 ## Asistente
 
-Es una **orientación automatizada basada en preguntas frecuentes revisadas**, con búsqueda por palabras clave. **No es IA generativa**. Si detecta palabras de emergencia, muestra primero los números de emergencia.
+El asistente usa Firebase AI Logic para enviar a Gemini la pregunta junto con referencias seleccionadas de la base local de preguntas frecuentes. Las respuestas generadas se identifican como contenido de IA y pueden ser incorrectas; no son avisos oficiales ni sustituyen instrucciones de las autoridades.
 
-Para agregar IA generativa hace falta decidir:
-1. **El proveedor.**
-2. **Un backend o una Cloud Function** que guarde la clave privada (nunca en React ni en `VITE_*`).
-3. **El presupuesto y los límites de uso.**
+Cuando Gemini alcanza su cuota, devuelve un error o no está disponible, la interfaz informa el problema y puede mostrar preguntas frecuentes relacionadas. El asistente no confirma alertas en tiempo real, no diagnostica, no prescribe medicamentos y no puede enviar ayuda.
+
+Para usar la generación con Gemini se requiere conexión, configuración de Firebase AI Logic y App Check activo. Los errores de cuota o disponibilidad del proveedor pueden impedir temporalmente las respuestas generadas.
+
+## Uso sin conexión
+
+El Service Worker puede guardar la estructura estática de la aplicación después de una carga correcta con Internet y permitir que el sitio vuelva a abrirse sin conexión en el mismo navegador. Esto no convierte la aplicación completa en un servicio offline:
+
+- Los datos actualizados de Firebase requieren Internet.
+- El envío de reportes y las cargas a Cloudinary requieren Internet.
+- Gemini y los mosaicos del mapa requieren Internet.
+- El checklist se guarda localmente en el navegador.
+
+La disponibilidad de la página sin conexión depende de que el Service Worker y sus recursos hayan podido instalarse y guardarse correctamente.
+
+## Estructura del proyecto
+
+```text
+src/
+  app/             Aplicación, navegación, rutas y manejo de errores
+  shared/          Componentes compartidos, hooks y servicios
+  features/
+    alerts/        Alertas y pantalla de inicio
+    map/           Mapa y capas
+    reports/       Reportes ciudadanos y carga de imágenes
+    prepare/       Guías y checklist
+    assistant/     Preguntas frecuentes e integración con IA
+    help/          Centros de salud y puntos de ayuda
+    riskZones/     Zonas vulnerables
+    districts/     Distritos
+    admin/         Panel, moderación e importación
+  demo/            Datos de ejemplo para reportes
+seed/              Datos JSON para demo e importación
+tests/             Pruebas automatizadas
+firestore.rules    Reglas de seguridad de Firestore
+```
+
+## Despliegue
+
+Para compilar:
+
+```bash
+npm run build
+```
+
+La carpeta generada es `dist/`. En Netlify, selecciona Vite o configura:
+
+- **Build command:** `npm run build`
+- **Publish directory:** `dist`
+
+Agrega en el panel del proveedor las mismas variables necesarias para el entorno publicado. No subas `.env.local` al repositorio.
+
+La aplicación utiliza navegación con hash (`#/...`), por lo que sus rutas internas no requieren reglas especiales de redirección del servidor.
 
 ## Limitaciones conocidas
 
-- **Contra spam** solo hay validación estricta en las reglas, App Check opcional y una espera de 60 s entre envíos en el mismo navegador. Esa espera es una ayuda de interfaz, **no una protección**. Para un uso público, activa App Check con enforcement y considera un límite de envíos del lado del servidor.
-- **Los reportes son anónimos.** El formulario pide no incluir datos personales, y el administrador debe revisar las fotos antes de publicarlas.
-- **El checklist se guarda solo en el navegador**: no se sincroniza entre dispositivos.
-- **El paquete principal pesa unos 800 KB** (unos 245 KB comprimido), sobre todo por el SDK de Firebase. El panel de administración se carga aparte.
+- La aplicación no emite alertas oficiales ni obtiene automáticamente información de SENAMHI, INDECI u otras entidades.
+- La exactitud y vigencia de alertas, puntos de ayuda, zonas y distritos dependen de los datos cargados y de sus fuentes.
+- Los reportes ciudadanos requieren revisión administrativa antes de publicarse; una publicación no equivale a verificación de campo.
+- La prevención de spam incluye validaciones y controles de interfaz, pero no sustituye controles robustos del lado servidor.
+- El checklist se almacena en el navegador y no se sincroniza entre dispositivos.
+- La IA puede tener errores, límites de uso o interrupciones.
+- Las funciones con Firebase, Cloudinary, Gemini y el mapa base dependen de Internet.
